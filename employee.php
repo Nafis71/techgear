@@ -39,7 +39,7 @@ if(!isset($_SESSION['emp']))
             <h4>Welcome</h4>
           </center>
 <a href="employee.php"><i class="fas fa-id-card"></i><span>Order Details</span> </a>
-<a href="#"><i class="fas fa-cart-plus"></i><span>Product Details</span> </a>
+<a href="emp_product.php"><i class="fas fa-cart-plus"></i><span>Product Details</span> </a>
 <a href="#"><i class="fas fa-user-circle"></i><span>Customer Details</span> </a>
 </div>
 <div class="container">
@@ -83,7 +83,7 @@ while($fetch_display = mysqli_fetch_assoc($display_result))
     <?php echo' <td> <a class="btn btn-light" href="ship.php?productid='.$fetch_display['product_id'].'role="button"><i class="fas fa-truck-moving"></i>Ship&nbsp;Now</a></td>'?>
 </tr> <?php }?>
 </table></p>
-Total Order Placed : <?php echo $result['total']?>
+<b>Total Order Placed : <?php echo $result['total']?></b>
   </div>
   <div class="card-footer text-muted">
 
