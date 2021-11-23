@@ -38,9 +38,10 @@ if(!isset($_SESSION['emp']))
         
             <h4>Welcome</h4>
           </center>
-<a href="employee.php"><i class="fas fa-id-card"></i><span>Order Details</span> </a>
+          <a href="employee.php"><i class="fas fa-box-open"></i><span>Order Details</span> </a>
 <a href="emp_product.php"><i class="fas fa-cart-plus"></i><span>Product Details</span> </a>
 <a href="emp_customer.php"><i class="fas fa-user-circle"></i><span>Customer Details</span> </a>
+<a href="emp_ship.php"><i class="fas fa-shipping-fast"></i><span>Shipping Details</span> </a>
 </div>
 <div class="container">
 <div class="card text-center">
@@ -95,7 +96,7 @@ while($fetch_display = mysqli_fetch_assoc($result))
     <td> <h6><b>Stock Out</b></h6></td><?php }
   else { ?>
     <td><b>Available</b></td><?php }?>
-    <?php echo'<td> <a class="btn btn-light" href="emp_productedit.php?productid='.$fetch_display['product_id'].'role="button"><i class="fas fa-edit"></i>Update</a></td>'?>
+    <?php echo'<td> <a class="btn btn-light" href="emp_productedit.php?productid='.$fetch_display['product_id'].'role="button"><i class="fas fa-edit"></i></a></td>'?>
 </tr> <?php }}}?>
 </table></p>
   </div>
