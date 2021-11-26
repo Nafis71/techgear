@@ -44,7 +44,7 @@ if(!isset($_SESSION['emp']))
 <a href="emp_ship.php"><i class="fas fa-shipping-fast"></i><span>Shipping Details</span> </a>
 </div>
 </div>
-<div class="container">
+<div class="content">
 <div class="card text-center">
   <div class="card-header">
    <h2>Order<span> List</span></h2> 
@@ -63,6 +63,7 @@ if(!isset($_SESSION['emp']))
     <th>Type</th>
     <th>Quantity</th>
     <th>Price</th>
+    <th>Order&nbsp;Date </th>
     <th colspan ="4">Action</th>
   </tr>
   <?php
@@ -74,7 +75,11 @@ $sum = "Select count(customer_id) as total from orderlist";
 $run = mysqli_query($connection,$sum);
 $result = mysqli_fetch_assoc($run);
 while($fetch_display = mysqli_fetch_assoc($display_result))
-{?>
+{
+  $query = "select DATE(order_date) as date from orderlist";
+  $run = mysqli_query($connection,$query);
+  $fetch = mysqli_fetch_assoc($run);
+  ?>
 
 
 <tr>
@@ -84,7 +89,8 @@ while($fetch_display = mysqli_fetch_assoc($display_result))
     <td><?php echo $fetch_display['product_name']?></td>
     <td><?php echo $fetch_display['product_type']?></td>
     <td><?php echo $fetch_display['quantity']?></td>
-    <td ><?php echo $fetch_display['total_price']?></td> 
+    <td ><?php echo $fetch_display['total_price']?></td>
+    <td><?php echo $fetch['date']?></td> 
     <?php echo' <td> <a class="btn btn-light" href="ship.php?productid='.$fetch_display['product_id'].'role="button"><i class="fas fa-shipping-fast"></i><b></b></a></td>'?>
     <?php echo' <td> <a class="btn btn-light" href="emp_orderedit.php?productid='.$fetch_display['product_id'].' & customerid='.$fetch_display['customer_id'].'role="button"><i class="fas fa-edit"></i><b></b></a></td>'?>
 </tr> <?php }?>
