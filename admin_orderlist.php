@@ -40,9 +40,9 @@ if(!isset($_SESSION['admin']))
             <hr></hr>
           </center>
  <a href="admin.php"><i class="fas fa-chart-line"></i><span>Dashboard</span></a>
-<a href="#"><i class="fas fa-cart-arrow-down"></i><span>Order Details</span> </a>
-<a href="#"><i class="fas fa-id-card"></i><span>Employee Details</span> </a>
-<a href="#"><i class="fas fa-cart-plus"></i><span>Product Details</span> </a>
+<a href="admin_orderlist.php"><i class="fas fa-cart-arrow-down"></i><span>Order Details</span> </a>
+<a href="admin_empdetails.php"><i class="fas fa-id-card"></i><span>Employee Details</span> </a>
+<a href="admin_product.php"><i class="fas fa-cart-plus"></i><span>Product Details</span> </a>
 <a href="#"><i class="fas fa-user-circle"></i><span>Customer Details</span> </a>
 </div>
 <div class="content">
@@ -52,14 +52,14 @@ if(!isset($_SESSION['admin']))
   </div>
   <div class="card-body">
     <h5 class="card-title"><div class="input-group mb-3">
-            <form action="emp_productsearch.php" method="POST">
-            <input type="text" name="search" class="form-control" placeholder="Search The Store" autocomplete="off" required>
+            <form action="admin_orderlistsearch.php" method="POST">
+            <input type="text" name="search" class="form-control" placeholder="Search For A Customer" autocomplete="off" required>
             <button type="submit" name="submit" class="btn btn-light"><i class="fas fa-search"></i>&nbsp;Search</button>
            
 </div></h5>
     <p class="card-text"><table class="table table-hover">
     <tr>
-    <th>Customer&nbsp;ID </th>
+    <th>ID </th>
     <th>Customer&nbsp;Name </th>
     <th>Code</th>
     <th>Product</th>
@@ -92,7 +92,7 @@ while($fetch_display = mysqli_fetch_assoc($display_result))
     <td><?php echo $fetch_display['product_name']?></td>
     <td><?php echo $fetch_display['product_type']?></td>
     <td><?php echo $fetch_display['quantity']?></td>
-    <td ><?php echo $fetch_display['total_price']?></td> 
+    <td ><?php echo $fetch_display['total_price']?>&nbsp;&#x09F3</td> 
     <td><?php echo $fetch['date']?></td>
     <?php echo' <td> <a class="btn btn-light" href="admin_orderlistremove.php?productid='.$fetch_display['product_id'].'role="button"><i class="far fa-trash-alt"></i></a></td>'?>
     <?php echo' <td> <a class="btn btn-light" href="admin_orderlistcustomer.php?customerid='.$fetch_display['customer_id'].'role="button"><i class="far fa-eye"></i><b></b></a></td>'?>
