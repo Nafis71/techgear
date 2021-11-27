@@ -71,7 +71,7 @@ if(!isset($_SESSION['emp']))
   <?php
   include 'connect.php';
 mysqli_select_db($connection,'store');
-$display = "select *from shipped ";
+$display = "select *from shipped order by shipping_date desc";
 $display_result = mysqli_query($connection,$display);
 $count = "Select count(product_id) as total from shipped";
 $run = mysqli_query($connection,$count);

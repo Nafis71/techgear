@@ -68,7 +68,7 @@ if(!isset($_SESSION['emp']))
   <?php
   include 'connect.php';
 mysqli_select_db($connection,'store');
-$display = "select *from product ";
+$display = "select *from product order by product_name asc ";
 $display_result = mysqli_query($connection,$display);
 $count = "Select count(product_id) as total from product";
 $run = mysqli_query($connection,$count);
@@ -88,7 +88,7 @@ while($fetch_display = mysqli_fetch_assoc($display_result))
     <td> <h6><b>Stock Out</b></h6></td><?php }
   else { ?>
     <td><b>Available</b></td><?php }?>
-    <?php echo'<td> <a class="btn btn-light" href="emp_productedit.php?productid='.$fetch_display['product_id'].'role="button"><i class="fas fa-edit"></i></a></td>'?>
+    <?php echo'<td> <a class="btn btn-light" href="emp_productedit.php?productid='.$fetch_display['product_id'].'role="button"><i class="far fa-edit"></i></a></td>'?>
 </tr> <?php }?>
 </table></p>
 <b>Total Product : <?php echo $result['total']?></b>
